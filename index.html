@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DIVINI AI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{background:#000;color:#fff;text-align:center;font-family:Arial;padding:20px}
+h1{color:#FFD700;font-size:38px}
+p{color:#ccc}
+.btn{background:#FFD700;color:#000;padding:15px 30px;border:none;border-radius:10px;font-size:18px;font-weight:bold;width:90%;margin:10px;cursor:pointer}
+.btn2{background:#111;color:#FFD700;padding:15px 30px;border:2px solid #FFD700;border-radius:10px;font-size:18px;font-weight:bold;width:90%;margin:10px;cursor:pointer}
+.box{border:2px solid #FFD700;border-radius:15px;padding:15px;margin:20px 0}
+input{width:90%;padding:12px;border-radius:8px;border:none;margin:10px}
+img{width:100%;border-radius:15px;border:2px solid #FFD700;margin-top:15px;display:none}
+</style>
+</head>
+<body>
+<h1>🕉️ DIVINI AI</h1>
+<p>Create Divine Sanatan Photo & Video</p>
+<div class="box">
+<p>✨ Aapla Prompt Liha ✨</p>
+<input id="prompt" type="text" placeholder="Ex: Mahadev dhyanat baslele...">
+<br>
+<button class="btn" onclick="makePhoto()">📸 CREATE PHOTO</button>
+<br>
+<img id="result" src="">
+<br>
+<button class="btn2" onclick="savePhoto()">⬇️ SAVE</button>
+<button class="btn2" onclick="sharePhoto()">🔗 SHARE</button>
+<br>
+<button class="btn2" onclick="alert('Video lavkarach yetoy!')">🎥 CREATE VIDEO</button>
+</div>
+<p>Made by Divini AI ❤️</p>
+<script>
+function makePhoto(){
+let p=document.getElementById('prompt').value;
+if(!p){p="Mahadev meditating in Himalaya, divine golden light";}
+let url="https://image.pollinations.ai/prompt/"+encodeURIComponent(p+", divine, cinematic, highly detailed, golden light");
+let img=document.getElementById('result');
+img.src=url;
+img.style.display="block";
+}
+function savePhoto(){
+let img=document.getElementById('result').src;
+if(!img){alert('Pahile photo banva!');return;}
+let a=document.createElement('a');a.href=img;a.download='divini-ai.jpg';a.click();
+alert('Photo Save Zala!');
+}
+function sharePhoto(){
+let img=document.getElementById('result').src;
+if(navigator.share){navigator.share({title:'Divini AI',text:'Bagh me Divini AI ne banvla!',url:img});}
+else{alert('Link copy kar: '+img);}
+}
+</script>
+</body>
+</html>
